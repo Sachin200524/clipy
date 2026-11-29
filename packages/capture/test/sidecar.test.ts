@@ -37,6 +37,16 @@ describe("samplesToEvents", () => {
     ]);
   });
 
+  it("keeps the initial pointer position when a recording falls between polls", () => {
+    expect(samplesToEvents([s(-10, 30, 40, 1), s(40, 99, 99, 0)], T0, T0 + 20)).toEqual([
+      { kind: "move", time_ms: 0, x: 30, y: 40 },
+    ]);
+    expect(samplesToEvents([s(-10, 30, 40, 1)], T0)).toEqual([
+      { kind: "move", time_ms: 0, x: 30, y: 40 },
+    ]);
+    expect(samplesToEvents([s(-10, 30, 40, 1)], T0, T0 - 5)).toEqual([]);
+  });
+
   it("turns button state changes into down and up with buttons 1 (left), 2 (right), 3 (middle)", () => {
     const events = samplesToEvents(
       [s(0, 100, 100), s(50, 100, 100, 1), s(100, 100, 100, 1), s(150, 104, 100, 0), s(200, 104, 100, 2), s(250, 104, 100, 6), s(300, 104, 100, 0)],

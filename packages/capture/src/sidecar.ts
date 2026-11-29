@@ -107,6 +107,9 @@ export function samplesToEvents(samples: readonly PointerSample[], startedAt: nu
     }
     buttons = s.buttons;
   }
+  if (buttons === null && preStart && (endedAt === undefined || endedAt >= startedAt)) {
+    events.push({ kind: "move", time_ms: 0, x: preStart.x, y: preStart.y });
+  }
   if (endedAt !== undefined && down.size > 0 && last) {
     const endTime = Math.round(endedAt - startedAt);
     for (const [, button] of BUTTONS) {
